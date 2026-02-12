@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gitam 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#FFF4B8,#ffeaa7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Baloo 2', cursive;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  width:14px;height:14px;
+  background:#ff6fa5;
+  transform:rotate(45deg);
+  animation:float 10s linear infinite;
+  opacity:.5;
+}
+.heart:before,.heart:after{
+  content:"";
+  position:absolute;
+  width:14px;height:14px;
+  background:#ff6fa5;
+  border-radius:50%;
+}
+.heart:before{top:-7px;}
+.heart:after{left:-7px;}
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(45deg);}
+  100%{transform:translateY(-10vh) rotate(45deg);}
+}
+
+/* Container */
+.container{
+  width:95%;
+  max-width:420px;
+  height:92vh;
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(15px);
+  border-radius:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  overflow:hidden;
+}
+
+/* Animated Home Button */
+.love-btn{
+  padding:18px 28px;
+  border:none;
+  border-radius:50px;
+  font-size:22px;
+  background:linear-gradient(45deg,#ff9ecb,#ff69b4);
+  color:white;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+  box-shadow:0 0 20px rgba(255,105,180,.6);
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+#page2{display:none;}
+
+/* Envelope */
+.envelope{
+  width:260px;
+  height:160px;
+  background:#ff8fab;
+  border-radius:15px;
+  position:relative;
+  margin-top:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* 🎀 Bow */
+.bow{
+  position:absolute;
+  top:-35px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+}
+
+.bow-left,.bow-right{
+  width:60px;
+  height:40px;
+  background:#ff4da6;
+  border-radius:50% 50% 0 50%;
+}
+
+.bow-left{
+  transform:rotate(-40deg);
+  margin-right:-15px;
+}
+
+.bow-right{
+  transform:rotate(40deg);
+  margin-left:-15px;
+}
+
+.bow-knot{
+  width:35px;
+  height:35px;
+  background:#ff69b4;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,.7);
+  transition:.3s;
+}
+.bow-knot:hover{transform:scale(1.2);}
+
+/* ➰ Arrow */
+.arrow{
+  position:absolute;
+  top:-75px;
+  left:65%;
+  font-size:30px;
+  color:#ff1493;
+  transform:rotate(120deg);
+  animation:bounceArrow 1s infinite;
+}
+@keyframes bounceArrow{
+  0%,100%{transform:rotate(120deg) translateY(0);}
+  50%{transform:rotate(120deg) translateY(-8px);}
+}
+
+/* Tap Text */
+.tap-text{
+  position:absolute;
+  top:-105px;
+  left:65%;
+  transform:translateX(-50%);
+  font-size:16px;
+  color:#ff1493;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;}
+  50%{opacity:.4;}
+}
+
+/* Scroll */
+.scroll{
+  position:absolute;
+  width:90%;
+  left:5%;
+  top:60%;
+  max-height:55vh;
+  background:#fff0f6;
+  border-radius:20px;
+  padding:20px;
+  transform:translateY(0) scaleY(0);
+  transform-origin:top;
+  transition:1.2s ease;
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+  overflow-y:auto;
+}
+.scroll.open{
+  transform:translateY(-200px) scaleY(1);
+}
+
+/* Image */
+.scroll img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+/* Romantic Text */
+.romantic-text{
+  font-family:'Great Vibes', cursive;
+  color:#ff4da6;
+  font-size:20px;
+  line-height:1.5;
+  margin-bottom:20px;
+  animation:fadeIn 2s ease forwards;
+  opacity:0;
+}
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* Kiss Button */
+.kiss-btn{
+  padding:12px 20px;
+  border:none;
+  border-radius:30px;
+  background:#ff69b4;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,.6);
+  transition:.3s;
+}
+.kiss-btn:hover{transform:scale(1.1);}
+
+/* Kiss Explosion */
+.kiss{
+  position:absolute;
+  font-size:30px;
+  animation:kissBurst 2s ease-out forwards;
+}
+@keyframes kissBurst{
+  0%{transform:translate(0,0) scale(1);opacity:1;}
+  100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic">
+  <source src="music.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<25;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(6+Math.random()*5)+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+
+<div id="page1">
+<button class="love-btn" onclick="startApp()">CLICK IF YOU LOVE ME 💛</button>
+</div>
+
+<div id="page2">
+
+<div class="envelope">
+
+  <div class="bow">
+    <div class="bow-left"></div>
+    <div class="bow-knot" onclick="openScroll()">💖</div>
+    <div class="bow-right"></div>
+  </div>
+
+  <div class="arrow">➜</div>
+  <div class="tap-text">Tap me</div>
+
+</div>
+
+<div class="scroll" id="scroll">
+
+<img src="gitam.jpeg">
+
+<div class="romantic-text">
+Hey Gitam, Parnali this side. I know it hasn't been even a month, but I fell for you. I love you. I know you don't like valentine's week, and as much as I will celebrate you every single day of the year, valentine's day will also be something I will look forward to, because ami tomake bhalobasi, and tomar sathe valentine's day celebrate korbo na toh r kar sathe korbo. tumi amr favourite person, tumi amr shob, toh tomar sathe valentine's day tao special hobe. Ami jani eta beshi kichu na but tobuo eta starting of something really special. I love you and I promise to be there for you forever. 😚 Amar bor, amar bhoot. Ami tomake khub khub khub bhalobasi.
+</div>
+
+<button class="kiss-btn" onclick="kissExplosion()">CLICK FOR KISSES 💋</button>
+
+</div>
+</div>
+</div>
+
+<script>
+function startApp(){
+ document.getElementById("page1").style.display="none";
+ document.getElementById("page2").style.display="block";
+ document.getElementById("bgMusic").play().catch(e=>console.log(e));
+}
+
+function openScroll(){
+ document.getElementById("scroll").classList.add("open");
+}
+
+function kissExplosion(){
+ for(let i=0;i<120;i++){
+   let kiss=document.createElement("div");
+   kiss.className="kiss";
+   kiss.innerHTML="💋";
+   kiss.style.left="50%";
+   kiss.style.top="50%";
+   const angle=Math.random()*2*Math.PI;
+   const distance=150+Math.random()*250;
+   kiss.style.setProperty('--x',Math.cos(angle)*distance+"px");
+   kiss.style.setProperty('--y',Math.sin(angle)*distance+"px");
+   document.body.appendChild(kiss);
+   setTimeout(()=>kiss.remove(),2000);
+ }
+}
+</script>
+
+</body>
+</html>
